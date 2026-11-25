@@ -1557,7 +1557,9 @@ class KEGGapFiller(GapFiller):
         # Step 2: map EC to reaction(s) if possible
         # -----------------------------------------
         # via MNX, BiGG, KEGG
-        reacs_mapped = map_ec_to_reac(self.missing_reactions, threshold_add_reacs)
+        reacs_mapped = map_ec_to_reac(
+            self.missing_reactions, threshold_add_reacs=threshold_add_reacs
+        )
 
         # Statistics on missing based on genes
         self._statistics["reactions"]["missing (based on genes)"] = reacs_mapped[
@@ -2343,7 +2345,7 @@ class GeneGapFiller(GapFiller):
 
         # map EC to reactions
         mapped_reacs = map_ec_to_reac(
-            mapped_reacs[["ec-code", "ncbiprotein"]], threshold_add_reacs
+            mapped_reacs[["ec-code", "ncbiprotein"]], threshold_add_reacs=threshold_add_reacs
         )
 
         self._statistics["reactions"]["missing (based on genes)"] = mapped_reacs[
